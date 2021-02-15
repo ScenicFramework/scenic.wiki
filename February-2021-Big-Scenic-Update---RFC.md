@@ -202,8 +202,8 @@ Another important change, albeit one that won't visibly affect coding scenes, is
 supervision tree for scenes is changing significantly. The goal is to eliminate the driver restart storm
 that can happen when a scene crashes during initialization.
 
-If you look at it in :observer, it won't look that different, except that scenes and drivers are managed
-independent children under a DynamicSupervisor that is in turn managed by a static :one_for_all that also
+If you look at it in :observer, it won't look that different, except that scenes and drivers are managed as
+children under a DynamicSupervisor that is in turn managed by a static :one_for_all that also
 manages the ViewPort. This means that if the ViewPort crashes, everything restarts. But if a driver, or
 scene crashes, only they restart without bringing down the ViewPort itself.
 
