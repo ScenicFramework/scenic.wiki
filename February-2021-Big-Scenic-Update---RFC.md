@@ -35,7 +35,7 @@ Starting with version 11, Scenic will have several major changes to this model.
 * Rendering a graph into scripts has turned out to be pretty much the same across all the drivers. Compiling binary render scripts will be standardized into a single format and performed in the Viewport layer. Drivers will then receive render scripts that they can pass directly to the render engines. This will dramatically simplify the drivers.
 * The Path primitive is being deprecated and replaced with a Script primitive. The data for a script primitive is, literally, the output of the graph compiling engine.
 * Multiple graphs can be transformed into scripts at compile time and can be compiled and sent to the ViewPort by the same Scene. This effectively lets a scene break a complicated graph into smaller, more simple units.
-* Graphs are compiled into Scripts using an-immediate mode style which is also exposed to applications. This means you can build customized draw scripts to do what you  want. This is what replaces the Path Primitive.
+* Graphs are compiled into Scripts using an-immediate mode style API, which is also exposed to applications. This means you can build customized draw scripts to do what you  want. This is what replaces the Path Primitive.
 
 One way to think of these changes is that the old model thought of the graph primitives as objects that the drivers understood internally. The new model presents the interface between the Viewport and the drivers as a virtual graphics API that can be driven from a script. Another way to say this is that the interface between Scenes and the Viewport is a retained-mode model. The interface between the Viewport and the Drivers is now immediate mode.
 
