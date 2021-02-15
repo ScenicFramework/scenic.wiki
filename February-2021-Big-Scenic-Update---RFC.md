@@ -250,8 +250,3 @@ There are a smaller set of other changes happening. For example, several of the 
 * Transforms are being reduced from 4x4 matrices (3D) to 3x2 matrices (2D). This is a conscious choice acknowledging that Scenic is a 2D graphics engine. This will (probably) result in a few new transform shortcuts, such as :flip and :reflect, but I haven't gotten to that yet.
 * Join styles will be reduced to just Bevel, Round and Miter. This is to better match the joins available in the web Canvas API.
 
-
-
-
-
-
