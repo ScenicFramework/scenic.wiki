@@ -4,6 +4,8 @@ February 2021
 
 I've created [an issue in the main Scenic repo](https://github.com/boydm/scenic/issues) for comments on this plan...
 
+Also, this is all work in progress. Subject to change...
+
 ## Overview
 
 Scenic is a UI framework written in Elixir intended for use with small devices and apps. It's design point is control surfaces and relatively simple UI. Rendering can be done on simple machines support OpenGLEs 2.0 and higher and can be relayed for use on other machines.
