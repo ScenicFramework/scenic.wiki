@@ -19,7 +19,7 @@ Some goals of the Scenic include
 * Must tolerate relatively high latency between ViewPort, Drivers, and Rendering
 * Must NOT require any open local Internet ports
 
-There are more, but the point is that to date, Scenic has not fulfilled the goals around remote display and relay services. This is because we needed to better understand how the [Kry10 Operating System](https://kry10.com/blog/kry10_secure_platform) works and passes messages between apps before designing this functionality.
+There are more, but the point is that to date, Scenic has not fulfilled the goals around remote display and relay services. This is because we needed to better understand how the [Kry10 Operating System](https://kry10.com/blog/kry10_secure_platform) works and passes messages between apps before designing this functionality. We will continue to support multiple platforms including Mac, Linux and Nerves. Hoping for, but not sure about, Windows for now.
 
 The content of this document is currently being worked on in Scenic and is shared in the spirit of collecting feedback.
 
