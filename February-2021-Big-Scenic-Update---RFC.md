@@ -112,13 +112,13 @@ Move the current draw position to x, y
 __line_to( x, y )__
 Draw an arc from the current draw position to x, y. The draw position is then updated to the new one.
 
-__arc_to( ... )__
+__arc_to( x1, y1, x2, y2, radius )__
 Draw an arc starting from the current draw position to x, y. The draw position is then updated to the end point.
 
-__bezier_to( ... )__
+__bezier_to( cp1x, cp1y, cp2x, cp2y, x, y )__
 Draw an bezier curve starting from the current draw position to x, y. The draw position is then updated to the end point.
 
-__quadratic_to( ... )__
+__quadratic_to( cpx, cpy, x, y )__
 Draw an quadratic curve starting from the current draw position to x, y. The draw position is then updated to the end point.
 
 __solid( x, y )__
