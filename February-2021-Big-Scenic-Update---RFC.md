@@ -26,7 +26,7 @@ The content of this document is currently being worked on in Scenic and is share
 
 ## Driver Architecture Changes
 
-The current versions of Scenic use a 3-tiered model that has Scenes at the top, a Viewport layer that translates and normalizes graphs, and a driver layer that understands how to draw pictures. These drivers can also include serialization and sending data over the wire.
+The current versions of Scenic use a 3-tiered model that has Scenes at the top, a `Viewport` layer that translates and normalizes graphs, and a driver layer that understands how to draw pictures. These drivers can also include serialization and sending data over the wire.
 
 So far, these drivers independently decide how to interpret and encode the graph data. This typically means compiling it into a render script that is sent to a native code Port that does the actual rendering.
 
@@ -34,14 +34,14 @@ Starting with version 0.11.0 (It isn't 1.0 yet with good reason), Scenic will ha
 
 * Rendering a graph into scripts has turned out to be pretty much the same across all the drivers. Compiling binary render scripts will be standardized into a single format and performed in the Viewport layer. Drivers will then receive render scripts that they can pass directly to the render engines. This will dramatically simplify the drivers.
 * The Path primitive is being deprecated and replaced with a Script primitive. The data for a script primitive is, literally, the output of the graph compiling engine.
-* Multiple graphs can be transformed into scripts at compile time and can be compiled and sent to the ViewPort by the same Scene. This effectively lets a scene break a complicated graph into smaller, more simple units.
-* Graphs are compiled into Scripts using an-immediate mode style API, which is also exposed to applications. This means you can build customized draw scripts to do what you  want. This is what replaces the Path Primitive.
+* Multiple graphs can be transformed into scripts at compile time and can be compiled and sent to the `ViewPort` by the same Scene. This effectively lets a scene break a complicated graph into smaller, more simple units.
+* Graphs are compiled into Scripts using an-immediate mode style API, which is also exposed to applications. This means you can build customized draw scripts to do what you  want. This is what replaces `Primitive.Path`.
 
-One way to think of these changes is that the old model thought of the graph primitives as objects that the drivers understood internally. The new model presents the interface between the Viewport and the drivers as a virtual graphics API that can be driven from a script. Another way to say this is that the interface between Scenes and the Viewport is a retained-mode model. The interface between the Viewport and the Drivers is now immediate mode.
+One way to think of these changes is that the old model thought of the graph primitives as objects that the drivers understood internally. The new model presents the interface between the `Viewport` and the drivers as a virtual graphics API that can be driven from a script. Another way to say this is that the interface between Scenes and the `Viewport` is a retained-mode model. The interface between the `Viewport` and the Drivers is now immediate mode.
 
 That description isn't quite right as the "immediate mode" commands are really scripts that are passed around. The script is the moral equivalent to the Graphics Command Buffer concept, except with higher level primitives.
 
-Either way, there is now a greater distinction between the two interface layers of the Viewport.
+Either way, there is now a greater distinction between the two interface layers of the `Viewport`.
 
 The interface at the Scene level isn't changing very much. The interface at the drivers is.
 
@@ -168,7 +168,7 @@ __stroke_width( width )__
 Sets the width of subsequent strokes
 
 
-_NOTE: I haven't looked into the image fill api yet._
+_NOTE: I haven't looked into the image fill API yet._
 
 ### Styles - Line and Stroke
 
@@ -202,23 +202,23 @@ Another important change, albeit one that won't visibly affect coding scenes, is
 supervision tree for scenes is changing significantly. The goal is to eliminate the driver restart storm
 that can happen when a scene crashes during initialization.
 
-If you look at it in :observer, it won't look that different, except that scenes and drivers are managed as
-children under a DynamicSupervisor that is in turn managed by a static :one_for_all that also
-manages the ViewPort. This means that if the ViewPort crashes, everything restarts. But if a driver, or
-scene crashes, only they restart without bringing down the ViewPort itself.
+If you look at it in `:observer`, it won't look that different, except that scenes and drivers are managed as
+children under a `DynamicSupervisor` that is in turn managed by a static :one_for_all that also
+manages the `Viewport`. This means that if the `Viewport` crashes, everything restarts. But if a driver or
+scene crashes, only the offending process restarts without bringing down the `Viewport` itself.
 
 ## Input Changes
 
 Input will largely work the same as before with one notable exception. Currently, when a positional event happens,
-such as a click, mouse_move or similar, the ViewPort has to the walk the tree of all the graphs from all the
+such as a click, mouse_move or similar, the `Viewport` walks the tree of all the graphs from all the
 scenes - backwards - transforming the point according to the multiplied matrices at all levels in order to figure
 out which scene/id to send the event to.
 
 This can be a lot of compute work.
 
-It is also largely unnecessary as typically, the Primitives you want to see input events on are just a subset
-of a total Graph. So, you will now need to use the new input: true style on primitives you expect input events
-for. Anything not marked for :input will be skipped (or better yet, not included at all) in the walk-it-backwards
+It is also largely unnecessary as the Primitives you usually want to see input events on are just a subset
+of a total Graph. So, you will now need to use the new `input: true` style on primitives you expect input events
+for. Anything not marked with `:input` will be skipped (or better yet, not included at all) in the walk-it-backwards
 algorithm.
 
 ## Scene Changes
@@ -228,17 +228,17 @@ the lifecycle of components is being re-written. The new version is much simpler
 
 But... I'm going to have to go back on a change I did earlier.
 
-Originally, you sent a Graph to the ViewPort using a push_graph() function. This was deprecated in favor
-of returning something like {:noreply, state, push: graph} from the various handlers. This was good in the sense
-that it prevented a Scene from spamming the ViewPort with lots of pushes. But, it complicated things in other
+Originally, you sent a Graph to the `Viewport` using a `push_graph()` function. This was deprecated in favor
+of returning something like `{:noreply, state, push: graph}` from the various handlers. This was good in the sense
+that it prevented a Scene from spamming the `Viewport` with lots of pushes. But, it complicated things in other
 ways, especially when scripts get involved.
 
-So, I'm deprecating the {:noreply, state, push: graph} return value and going back to push_graph(). The spam
+So, I'm deprecating the `{:noreply, state, push: graph}` return value and going back to `push_graph()`. The spam
 worry has been mitigated in the new driver model, so that is OK.
 
 ## ViewPort Changes
 
-The ViewPort is largely being re-written. I'm trying to keep the API familiar, but it wasn't a set of functions
+The `Viewport` is largely being re-written. I'm trying to keep the API familiar, but it wasn't a set of functions
 that most Scenic apps called directly. This is in flux, but think that it adds facilities to handle multiple
 graphs per scene, scripts, etc...
 
