@@ -47,7 +47,7 @@ The interface at the Scene level isn't changing very much. The interface at the 
 
 ## Virtual API
 
-When a graph is rendered, the output is a scripts, which is a list of calls to this virtual API. I am also exposing this API directly on the new Script Primitive, so you will be able to hand-roll your own scripts directly.
+When a graph is rendered, the output is a script, which is a list of calls to this virtual API. I am also exposing this API directly on the new Script Primitive, so you will be able to hand-roll your own scripts directly.
 
 If this API reminds you of the Web Canvas API, that is on purpose. It isn't exactly the same (there are more high-level primitives), but everything here is can be rendered in a canvas.
 
