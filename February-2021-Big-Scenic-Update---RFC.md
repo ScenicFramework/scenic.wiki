@@ -30,7 +30,7 @@ The current versions of Scenic use a 3-tiered model that has Scenes at the top, 
 
 So far, these drivers independently decide how to interpret and encode the graph data. This typically means compiling it into a render script that is sent to a native code Port that does the actual rendering.
 
-Starting with version 0.11 (It isn't 1.0 yet with good reason), Scenic will have several major changes to this model.
+Starting with version 0.11.0 (It isn't 1.0 yet with good reason), Scenic will have several major changes to this model.
 
 * Rendering a graph into scripts has turned out to be pretty much the same across all the drivers. Compiling binary render scripts will be standardized into a single format and performed in the Viewport layer. Drivers will then receive render scripts that they can pass directly to the render engines. This will dramatically simplify the drivers.
 * The Path primitive is being deprecated and replaced with a Script primitive. The data for a script primitive is, literally, the output of the graph compiling engine.
