@@ -16,7 +16,7 @@ Some goals of the Scenic include
 * Must be lightweight in terms of resources including power usage.
 * Must be remotable / relayable to other computers
 * Must be remotely usable over a 3G and/or BLE connection.
-* Must tolerate relatively high latency in the connect
+* Must tolerate relatively high latency between ViewPort, Drivers, and Rendering
 * Must NOT require any open local Internet ports
 
 There are more, but the point is that to date, Scenic has not fulfilled the goals around remote display and relay services. This is because we needed to better understand how the Kry10 Operating System works and passes messages between apps before designing this functionality.
